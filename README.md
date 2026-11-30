@@ -36,7 +36,7 @@ Stream Sprout receives a single RTMP stream from [OBS Studio](https://obsproject
 
 ## Install
 
-First-party signed package repositories are published for Linux and Nix through [wimpys.world](https://wimpys.world/). Choose your platform below for setup instructions and automatic updates.
+First-party signed package repositories are published for Linux, macOS (Homebrew), and Nix through [wimpys.world](https://wimpys.world/). Choose your platform below for setup instructions and automatic updates.
 
 <!-- tailor:social-packages:start -->
 <p align="center">
@@ -45,6 +45,7 @@ First-party signed package repositories are published for Linux and Nix through 
   <a href="https://pkg.wimpys.world/#stream-sprout"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wimpysworld/stream-sprout/social-assets/pkg-pkg-dark.svg"><img src="https://raw.githubusercontent.com/wimpysworld/stream-sprout/social-assets/pkg-pkg-light.svg" alt="Arch Linux"></picture></a>
   <br>
   <a href="https://apk.wimpys.world/#stream-sprout"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wimpysworld/stream-sprout/social-assets/pkg-apk-dark.svg"><img src="https://raw.githubusercontent.com/wimpysworld/stream-sprout/social-assets/pkg-apk-light.svg" alt="Alpine Linux"></picture></a>
+  <a href="https://brew.wimpys.world/#stream-sprout"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wimpysworld/stream-sprout/social-assets/pkg-brew-dark.svg"><img src="https://raw.githubusercontent.com/wimpysworld/stream-sprout/social-assets/pkg-brew-light.svg" alt="macOS (Homebrew)"></picture></a>
   <a href="https://nix.wimpys.world/#stream-sprout"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wimpysworld/stream-sprout/social-assets/pkg-nix-dark.svg"><img src="https://raw.githubusercontent.com/wimpysworld/stream-sprout/social-assets/pkg-nix-light.svg" alt="Nix and NixOS"></picture></a>
 </p>
 <!-- tailor:social-packages:end -->

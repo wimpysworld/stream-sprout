@@ -64,7 +64,7 @@ jobs:
           tar -xzf "${ARCHIVE}" -C "${RUNNER_TEMP}/bin" nfpm
           "${RUNNER_TEMP}/bin/nfpm" --version
           echo "${RUNNER_TEMP}/bin" >> "${GITHUB_PATH}"
-      - name: "Build Linux packages 📦"
+      - name: "Build release packages 📦"
         run: |
           REL_VER=$(grep '^readonly VERSION=' stream-sprout | cut -d'"' -f2)
           mkdir -p dist
@@ -80,6 +80,18 @@ jobs:
           VERSION="${REL_VER}" nfpm package --config nfpm.yaml \
             --packager archlinux \
             --target "dist/stream-sprout-${REL_VER}-1-any.pkg.tar.zst"
+          BREW_STAGE_ROOT="${RUNNER_TEMP}/homebrew-staging"
+          BREW_STAGE="${BREW_STAGE_ROOT}/stream-sprout-${REL_VER}"
+          rm -rf "${BREW_STAGE_ROOT}"
+          mkdir -p "${BREW_STAGE}/Formula"
+          install -m 0644 Formula/stream-sprout.rb \
+            "${BREW_STAGE}/Formula/stream-sprout.rb"
+          install -m 0755 stream-sprout "${BREW_STAGE}/stream-sprout"
+          install -m 0644 stream-sprout.yaml.example \
+            "${BREW_STAGE}/stream-sprout.yaml.example"
+          install -m 0644 LICENSE "${BREW_STAGE}/LICENSE"
+          tar -czf "dist/stream-sprout-${REL_VER}.homebrew.tar.gz" \
+            -C "${BREW_STAGE_ROOT}" "stream-sprout-${REL_VER}"
           (
             cd dist
             sha256sum \
@@ -87,6 +99,7 @@ jobs:
               "stream-sprout-${REL_VER}-1.noarch.rpm" \
               "stream-sprout_${REL_VER}_noarch.apk" \
               "stream-sprout-${REL_VER}-1-any.pkg.tar.zst" \
+              "stream-sprout-${REL_VER}.homebrew.tar.gz" \
               > "stream-sprout_${REL_VER}_checksums.txt"
           )
       - name: "Publish release 📤️"
@@ -106,12 +119,13 @@ jobs:
             "dist/stream-sprout-${REL_VER}-1.noarch.rpm" \
             "dist/stream-sprout_${REL_VER}_noarch.apk" \
             "dist/stream-sprout-${REL_VER}-1-any.pkg.tar.zst" \
+            "dist/stream-sprout-${REL_VER}.homebrew.tar.gz" \
             "dist/stream-sprout_${REL_VER}_checksums.txt" \
             --clobber
           ASSET_COUNT=$(gh release view "${RELEASE_TAG}" \
             --json assets --template '{{len .assets}}')
-          if [[ "${ASSET_COUNT}" -lt 5 ]]; then
-            echo "ERROR! Expected 5 release assets, found ${ASSET_COUNT}."
+          if [[ "${ASSET_COUNT}" -lt 6 ]]; then
+            echo "ERROR! Expected 6 release assets, found ${ASSET_COUNT}."
             exit 1
           fi
           NOTES_FILE="${RUNNER_TEMP}/release-notes.md"
@@ -124,6 +138,7 @@ jobs:
               "Fedora and openSUSE|rpm" \
               "Arch Linux|pkg" \
               "Alpine Linux|apk" \
+              "macOS (Homebrew)|brew" \
               "Nix and NixOS|nix"
             do
               label="${entry%|*}"

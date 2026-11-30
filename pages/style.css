@@ -600,19 +600,22 @@ h3 {
   margin: 2rem 0 1.5rem;
   list-style: none;
 }
-/* Mid widths: two tiles to a row, with Nix beside the container tile. */
+/* Mid widths: two tiles to a row, with the container tile spanning the final row. */
 @media (min-width: 744px) {
   .install-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .install-grid > .install-container {
+    grid-column: span 2;
+  }
 }
-/* Wide: four Linux distro tiles on row one, then Nix and the container tile. */
+/* Wide: four Linux distro tiles on row one, then Homebrew, Nix, and the container tile. */
 @media (min-width: 1200px) {
   .install-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .install-grid > .install-container {
-    grid-column: span 3;
+    grid-column: span 2;
   }
   a.install-tile {
     gap: 0.7rem;
@@ -673,6 +676,9 @@ a.install-tile:is(:hover, :focus-visible) :is(.install-platform, .install-host) 
 }
 .install-tile[data-repo="apk"] {
   --tile-brand: light-dark(#0d597f, #7fc0e3);
+}
+.install-tile[data-repo="brew"] {
+  --tile-brand: light-dark(#a8700f, #e2a843);
 }
 .install-tile[data-repo="nix"] {
   --tile-brand: light-dark(#5277c3, #7ebae4);

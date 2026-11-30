@@ -186,6 +186,7 @@ social:
       - rpm
       - pkg
       - apk
+      - brew
       - nix
     stats: true
     star_history:
